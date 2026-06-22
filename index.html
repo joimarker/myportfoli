@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Andrii — Automation & Bot Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a08;
+  --bg2:#111110;
+  --bg3:#1a1a18;
+  --border:#2a2a28;
+  --text:#f0ede8;
+  --muted:#888780;
+  --accent:#1D9E75;
+  --accent2:#5DCAA5;
+  --radius:12px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(10,10,8,0.88);backdrop-filter:blur(12px);border-bottom:0.5px solid var(--border);padding:0 2rem}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo-dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.logo-text{font-size:15px;font-weight:500;color:var(--text)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:14px;transition:color 0.2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{padding:8px 18px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;transition:background 0.2s;text-decoration:none;display:inline-block}
+.nav-cta:hover{background:#0F6E56}
+
+.hero{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-ring{position:absolute;border-radius:50%;border:0.5px solid rgba(29,158,117,0.12)}
+.hero-ring:nth-child(1){width:380px;height:380px;top:50%;left:50%;transform:translate(-50%,-50%);animation:pulse 5s ease-in-out infinite}
+.hero-ring:nth-child(2){width:620px;height:620px;top:50%;left:50%;transform:translate(-50%,-50%);animation:pulse 5s ease-in-out infinite 0.7s}
+.hero-ring:nth-child(3){width:860px;height:860px;top:50%;left:50%;transform:translate(-50%,-50%);animation:pulse 5s ease-in-out infinite 1.4s}
+@keyframes pulse{0%,100%{opacity:0.2;transform:translate(-50%,-50%) scale(1)}50%{opacity:0.7;transform:translate(-50%,-50%) scale(1.04)}}
+
+.hero-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border:0.5px solid rgba(29,158,117,0.35);border-radius:100px;font-size:12px;color:var(--accent2);margin-bottom:1.5rem;animation:fadeUp 0.6s ease both}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+
+.hero h1{font-size:clamp(2.4rem,5.5vw,4.2rem);font-weight:300;line-height:1.1;margin-bottom:1.25rem;animation:fadeUp 0.6s ease 0.1s both}
+.hero h1 span{color:var(--accent);font-weight:500}
+.hero-sub{font-size:clamp(1rem,2vw,1.15rem);color:var(--muted);max-width:540px;margin-bottom:2.5rem;animation:fadeUp 0.6s ease 0.2s both}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.6s ease 0.3s both}
+.btn-primary{padding:13px 30px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-size:15px;font-weight:500;cursor:pointer;font-family:inherit;transition:background 0.2s,transform 0.1s;text-decoration:none;display:inline-block}
+.btn-primary:hover{background:#0F6E56}
+.btn-primary:active{transform:scale(0.98)}
+.btn-ghost{padding:13px 30px;background:transparent;color:var(--text);border:0.5px solid var(--border);border-radius:var(--radius);font-size:15px;cursor:pointer;font-family:inherit;transition:border-color 0.2s,background 0.2s;text-decoration:none;display:inline-block}
+.btn-ghost:hover{border-color:var(--accent);background:rgba(29,158,117,0.06)}
+
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:0.5px solid var(--border);border-radius:var(--radius);overflow:hidden;max-width:680px;margin:3rem auto 0;width:100%;animation:fadeUp 0.6s ease 0.4s both}
+.stat{background:var(--bg2);padding:1.25rem;text-align:center}
+.stat-num{font-size:1.6rem;font-weight:500;color:var(--accent)}
+.stat-label{font-size:11px;color:var(--muted);margin-top:2px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+section{padding:5rem 2rem}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-label{font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:0.75rem}
+.section-title{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:300;line-height:1.2;margin-bottom:1rem}
+.section-title span{color:var(--accent)}
+.section-sub{font-size:15px;color:var(--muted);max-width:500px}
+
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem;margin-top:3rem}
+.project-card{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius);padding:1.5rem;transition:border-color 0.2s,transform 0.2s;position:relative;overflow:hidden}
+.project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent);opacity:0;transition:opacity 0.2s}
+.project-card:hover{border-color:rgba(29,158,117,0.4);transform:translateY(-2px)}
+.project-card:hover::before{opacity:1}
+.project-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1rem}
+.project-icon{width:40px;height:40px;border-radius:10px;background:rgba(29,158,117,0.1);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.project-tag{padding:4px 10px;border-radius:100px;font-size:11px;font-weight:500}
+.tag-bot{background:rgba(29,158,117,0.12);color:var(--accent2)}
+.tag-auto{background:rgba(83,74,183,0.15);color:#AFA9EC}
+.tag-crm{background:rgba(239,159,39,0.12);color:#EF9F27}
+.tag-web{background:rgba(55,138,221,0.12);color:#85B7EB}
+.project-name{font-size:16px;font-weight:500;margin-bottom:6px}
+.project-desc{font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:1.25rem}
+.project-stack{display:flex;flex-wrap:wrap;gap:6px}
+.stack-pill{padding:3px 10px;background:var(--bg3);border:0.5px solid var(--border);border-radius:100px;font-size:11px;color:var(--muted)}
+
+.stack-section{background:var(--bg2);border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border)}
+.stack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1rem;margin-top:2.5rem}
+.stack-card{background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius);padding:1.25rem;text-align:center;transition:border-color 0.2s}
+.stack-card:hover{border-color:rgba(29,158,117,0.4)}
+.stack-icon{font-size:28px;margin-bottom:8px}
+.stack-name{font-size:13px;font-weight:500;margin-bottom:3px}
+.stack-role{font-size:11px;color:var(--muted)}
+.stack-section-label{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;padding-bottom:0.5rem;border-bottom:0.5px solid var(--border)}
+
+.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-left h2{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:300;line-height:1.2;margin-bottom:1rem}
+.about-left h2 span{color:var(--accent)}
+.about-left p{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:1rem}
+.about-points{display:flex;flex-direction:column;gap:0.75rem;margin-top:1.5rem}
+.about-point{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--muted)}
+.point-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:7px}
+.about-right{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.metric-card{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius);padding:1.25rem}
+.metric-num{font-size:2rem;font-weight:300;color:var(--accent);line-height:1}
+.metric-label{font-size:12px;color:var(--muted);margin-top:4px}
+
+.contact-section{background:var(--bg2);border-top:0.5px solid var(--border)}
+.contact-inner{max-width:700px;margin:0 auto;text-align:center}
+.contact-inner h2{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:300;margin-bottom:1rem}
+.contact-inner h2 span{color:var(--accent)}
+.contact-inner p{font-size:15px;color:var(--muted);margin-bottom:2.5rem}
+.contact-links{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.contact-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:var(--radius);font-size:14px;font-weight:500;text-decoration:none;transition:all 0.2s;border:0.5px solid var(--border);color:var(--text);background:var(--bg3)}
+.contact-btn:hover{border-color:var(--accent);color:var(--accent)}
+.contact-btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.contact-btn.primary:hover{background:#0F6E56;color:#fff}
+
+footer{padding:2rem;border-top:0.5px solid var(--border)}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-text{font-size:13px;color:var(--muted)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:768px){
+  .nav-links{display:none}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .about-wrap{grid-template-columns:1fr}
+  .about-right{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#">
+      <div class="logo-dot"></div>
+      <span class="logo-text">Andrii</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="#contact">Hire me</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-ring"></div>
+    <div class="hero-ring"></div>
+    <div class="hero-ring"></div>
+  </div>
+  <div class="hero-badge">
+    <span class="badge-dot"></span>
+    Available for freelance · Brno, CZ
+  </div>
+  <h1>I build <span>automations</span><br/>that work while you sleep</h1>
+  <p class="hero-sub">Telegram bots, n8n workflows, CRM integrations and AI-powered tools — I turn repetitive processes into automated systems.</p>
+  <div class="hero-btns">
+    <a class="btn-primary" href="#projects">See my work</a>
+    <a class="btn-ghost" href="#contact">Get in touch</a>
+  </div>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num">8</div><div class="stat-label">Projects built</div></div>
+    <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Integrations</div></div>
+    <div class="stat"><div class="stat-num">n8n</div><div class="stat-label">Primary tool</div></div>
+    <div class="stat"><div class="stat-num">24h</div><div class="stat-label">Response time</div></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-inner reveal">
+    <div class="section-label">Portfolio</div>
+    <h2 class="section-title">Real projects, <span>real results</span></h2>
+    <p class="section-sub">Each project solves a specific business problem — no toy examples.</p>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">🤖</div>
+          <span class="project-tag tag-bot">Telegram Bot</span>
+        </div>
+        <div class="project-name">VeloRent Booking Bot</div>
+        <div class="project-desc">Full-featured rental management bot for an e-bike business. Handles bookings, owner notifications with accept/decline, Google Sheets sync, daily reports and admin commands. Live in production.</div>
+        <div class="project-stack">
+          <span class="stack-pill">Python</span>
+          <span class="stack-pill">aiogram</span>
+          <span class="stack-pill">Google Sheets</span>
+          <span class="stack-pill">Render</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">📰</div>
+          <span class="project-tag tag-auto">Automation</span>
+        </div>
+        <div class="project-name">News Auto-Posting Bot</div>
+        <div class="project-desc">Fully automated Telegram channel that posts AI-curated news twice a day. Searches relevant topics via Tavily API, rewrites with DeepSeek AI and publishes on schedule — zero manual work.</div>
+        <div class="project-stack">
+          <span class="stack-pill">n8n</span>
+          <span class="stack-pill">Tavily API</span>
+          <span class="stack-pill">OpenRouter</span>
+          <span class="stack-pill">DeepSeek</span>
+          <span class="stack-pill">Telegram</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">🎬</div>
+          <span class="project-tag tag-auto">Automation</span>
+        </div>
+        <div class="project-name">YouTube Content Repurposing Bot</div>
+        <div class="project-desc">Send a YouTube link to Telegram — get back a full content package: summary, key points, social post and title ideas. All saved to Google Sheets automatically for content planning.</div>
+        <div class="project-stack">
+          <span class="stack-pill">n8n</span>
+          <span class="stack-pill">Supadata API</span>
+          <span class="stack-pill">OpenRouter</span>
+          <span class="stack-pill">Google Sheets</span>
+          <span class="stack-pill">Telegram</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">💼</div>
+          <span class="project-tag tag-crm">CRM</span>
+        </div>
+        <div class="project-name">CRM Lead Automation</div>
+        <div class="project-desc">Webhook receives a new lead → AI qualifies it → HubSpot contact, deal and task created automatically → owner gets Telegram notification. Full sales pipeline on autopilot.</div>
+        <div class="project-stack">
+          <span class="stack-pill">n8n</span>
+          <span class="stack-pill">HubSpot</span>
+          <span class="stack-pill">OpenRouter</span>
+          <span class="stack-pill">Telegram</span>
+          <span class="stack-pill">Webhook</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">📄</div>
+          <span class="project-tag tag-auto">Automation</span>
+        </div>
+        <div class="project-name">Document Generation System</div>
+        <div class="project-desc">Client fills a web form → n8n generates a PDF contract via Carbone API and emails it automatically. Replaces manual document creation for service businesses.</div>
+        <div class="project-stack">
+          <span class="stack-pill">n8n</span>
+          <span class="stack-pill">Carbone API</span>
+          <span class="stack-pill">Gmail</span>
+          <span class="stack-pill">Webhook</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">🔔</div>
+          <span class="project-tag tag-crm">CRM</span>
+        </div>
+        <div class="project-name">Follow-up Automation</div>
+        <div class="project-desc">Automatically emails every lead that joined in the last 24 hours. Pulls contacts from HubSpot, sends personalized follow-up messages — no leads fall through the cracks.</div>
+        <div class="project-stack">
+          <span class="stack-pill">n8n</span>
+          <span class="stack-pill">HubSpot</span>
+          <span class="stack-pill">Gmail</span>
+          <span class="stack-pill">Schedule</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">🥗</div>
+          <span class="project-tag tag-bot">Telegram Bot</span>
+        </div>
+        <div class="project-name">AI Dietitian Bot</div>
+        <div class="project-desc">Telegram bot that acts as a personal nutritionist. Users describe their goals and meals — the AI creates personalized meal plans, tracks calories and adjusts recommendations over time.</div>
+        <div class="project-stack">
+          <span class="stack-pill">Python</span>
+          <span class="stack-pill">Telegram</span>
+          <span class="stack-pill">OpenRouter</span>
+          <span class="stack-pill">AI Agent</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">🌐</div>
+          <span class="project-tag tag-web">Web</span>
+        </div>
+        <div class="project-name">VeloRent Landing Page</div>
+        <div class="project-desc">Full landing page for an e-bike rental business with live availability, booking form and automatic contract generation. Form submission triggers the entire n8n automation pipeline.</div>
+        <div class="project-stack">
+          <span class="stack-pill">HTML/CSS/JS</span>
+          <span class="stack-pill">n8n Webhook</span>
+          <span class="stack-pill">GitHub Pages</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="stack" class="stack-section">
+  <div class="section-inner reveal">
+    <div class="section-label">Tech stack</div>
+    <h2 class="section-title">Tools I <span>work with</span></h2>
+    <div style="margin-top:2.5rem">
+      <div class="stack-section-label">Automation</div>
+      <div class="stack-grid" style="margin-top:0.75rem;margin-bottom:2rem">
+        <div class="stack-card"><div class="stack-icon">⚙️</div><div class="stack-name">n8n</div><div class="stack-role">Workflows, triggers, expressions, Code node (JS)</div></div>
+        <div class="stack-card"><div class="stack-icon">🔗</div><div class="stack-name">Webhook</div><div class="stack-role">Receive data from sites & forms</div></div>
+        <div class="stack-card"><div class="stack-icon">⏰</div><div class="stack-name">Schedule Trigger</div><div class="stack-role">Time-based automation</div></div>
+        <div class="stack-card"><div class="stack-icon">🌐</div><div class="stack-name">HTTP Request</div><div class="stack-role">Any REST API, headers, body, params</div></div>
+      </div>
+      <div class="stack-section-label">AI & Models</div>
+      <div class="stack-grid" style="margin-top:0.75rem;margin-bottom:2rem">
+        <div class="stack-card"><div class="stack-icon">🧠</div><div class="stack-name">OpenRouter</div><div class="stack-role">AI model routing</div></div>
+        <div class="stack-card"><div class="stack-icon">⚡</div><div class="stack-name">DeepSeek V3</div><div class="stack-role">Cost-efficient LLM</div></div>
+        <div class="stack-card"><div class="stack-icon">🤖</div><div class="stack-name">Claude</div><div class="stack-role">Anthropic AI via Agent node</div></div>
+        <div class="stack-card"><div class="stack-icon">🕵️</div><div class="stack-name">AI Agent node</div><div class="stack-role">Tool-calling, memory, reasoning</div></div>
+      </div>
+      <div class="stack-section-label">Messaging & CRM</div>
+      <div class="stack-grid" style="margin-top:0.75rem;margin-bottom:2rem">
+        <div class="stack-card"><div class="stack-icon">✈️</div><div class="stack-name">Telegram Bot API</div><div class="stack-role">Triggers, inline keyboards, HTML/MD</div></div>
+        <div class="stack-card"><div class="stack-icon">💼</div><div class="stack-name">HubSpot</div><div class="stack-role">Contacts, deals, tasks, OAuth2</div></div>
+        <div class="stack-card"><div class="stack-icon">📧</div><div class="stack-name">Gmail OAuth2</div><div class="stack-role">Personalized email sending</div></div>
+        <div class="stack-card"><div class="stack-icon">📊</div><div class="stack-name">Google Sheets</div><div class="stack-role">Read, write, filter, append/update</div></div>
+      </div>
+      <div class="stack-section-label">APIs & Integrations</div>
+      <div class="stack-grid" style="margin-top:0.75rem;margin-bottom:2rem">
+        <div class="stack-card"><div class="stack-icon">🎬</div><div class="stack-name">Supadata API</div><div class="stack-role">YouTube subtitles</div></div>
+        <div class="stack-card"><div class="stack-icon">📄</div><div class="stack-name">Carbone.io</div><div class="stack-role">PDF generation from templates</div></div>
+        <div class="stack-card"><div class="stack-icon">🔍</div><div class="stack-name">Tavily API</div><div class="stack-role">AI web search</div></div>
+      </div>
+      <div class="stack-section-label">Development & Deployment</div>
+      <div class="stack-grid" style="margin-top:0.75rem">
+        <div class="stack-card"><div class="stack-icon">🐍</div><div class="stack-name">Python + aiogram</div><div class="stack-role">Telegram bot development</div></div>
+        <div class="stack-card"><div class="stack-icon">🚀</div><div class="stack-name">Render</div><div class="stack-role">Bot deployment & hosting</div></div>
+        <div class="stack-card"><div class="stack-icon">🧪</div><div class="stack-name">Postman</div><div class="stack-role">API testing</div></div>
+        <div class="stack-card"><div class="stack-icon">☁️</div><div class="stack-name">Google Cloud</div><div class="stack-role">OAuth2 credentials</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-inner reveal">
+    <div class="about-wrap">
+      <div class="about-left">
+        <div class="section-label">About me</div>
+        <h2>Building systems,<br/><span>not just code</span></h2>
+        <p>I'm Andrii, a 23-year-old automation developer based in Brno, Czech Republic. I specialize in turning manual, time-consuming business processes into fully automated workflows.</p>
+        <p>My focus is on practical solutions that deliver real value — from Telegram bots that manage entire businesses to n8n pipelines that connect CRMs, generate documents and nurture leads automatically.</p>
+        <div class="about-points">
+          <div class="about-point"><span class="point-dot"></span>Fast delivery — most projects completed in 3–7 days</div>
+          <div class="about-point"><span class="point-dot"></span>Clean, documented workflows you can maintain yourself</div>
+          <div class="about-point"><span class="point-dot"></span>Cost-efficient AI integrations using OpenRouter + free models</div>
+          <div class="about-point"><span class="point-dot"></span>Available on Upwork and Fiverr with QA testing background</div>
+        </div>
+      </div>
+      <div class="about-right">
+        <div class="metric-card"><div class="metric-num">8</div><div class="metric-label">Projects in portfolio</div></div>
+        <div class="metric-card"><div class="metric-num">3–7</div><div class="metric-label">Days avg. delivery</div></div>
+        <div class="metric-card"><div class="metric-num">5+</div><div class="metric-label">APIs integrated</div></div>
+        <div class="metric-card"><div class="metric-num">100%</div><div class="metric-label">Remote friendly</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-section">
+  <div class="section-inner reveal">
+    <div class="contact-inner">
+      <div class="section-label">Contact</div>
+      <h2>Ready to <span>automate</span><br/>your business?</h2>
+      <p>Tell me what you want to automate — I'll tell you how long it takes and what it costs. Usually responds within a few hours.</p>
+      <div class="contact-links">
+        <a class="contact-btn primary" href="https://t.me/hhhhvvhhh" target="_blank">💬 Telegram</a>
+        <a class="contact-btn" href="https://www.upwork.com/freelancers/~016fcfd8e9290a519b" target="_blank">Upwork</a>
+        <a class="contact-btn" href="https://fiverr.com/YOUR_PROFILE" target="_blank">Fiverr</a>
+        <a class="contact-btn" href="mailto:joimarker@gmail.com">Email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div style="display:flex;align-items:center;gap:8px">
+      <div style="width:6px;height:6px;border-radius:50%;background:var(--accent)"></div>
+      <span style="font-size:13px;font-weight:500;color:var(--text)">Andrii</span>
+    </div>
+    <span class="footer-text">Automation & Bot Developer · Brno, CZ</span>
+    <span class="footer-text">© 2026</span>
+  </div>
+</footer>
+
+<script>
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
